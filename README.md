@@ -2,7 +2,7 @@
 
 **Cole o link. Baixe na hora.** — Plataforma open-source de download de mídias (vídeo, áudio, imagem e álbuns) com backend 100% em **Rust**, motor `yt-dlp` + `ffmpeg` e interface limpa, rápida e sem anúncios.
 
-🌐 **Página do projeto (GitHub Pages):** https://termuxcay.github.io/veloz/
+🌐 **Página do projeto (GitHub Pages):** https://termuxcay.github.io/Veloz/
 
 ---
 
@@ -55,7 +55,7 @@ Detalhes completos da arquitetura em [`ARCHITECTURE.md`](ARCHITECTURE.md).
 ### Executando
 
 ```bash
-git clone https://github.com/termuxcay/veloz.git
+git clone https://github.com/termuxcay/Veloz.git
 cd veloz
 cargo run --release
 ```
