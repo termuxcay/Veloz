@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>veloz — downloader de mídias open-source em Rust</title>
+<meta name="description" content="Cansado de sites inúteis cheios de pop-ups e botões falsos? O Veloz é um downloader open-source em Rust + yt-dlp + ffmpeg: rápido, limpo e sem anúncios.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M18 2 6 18h8l-2 12L24 12h-8z' fill='%236d5cff'/></svg>">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-logo" viewBox="0 0 32 32"><path d="M18 2 6 18h8l-2 12L24 12h-8z" fill="currentColor"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-github" viewBox="0 0 24 24">
+    <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24">
+    <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24">
+    <path d="M4 12.5l5.5 5.5L20 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-link" viewBox="0 0 24 24">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-youtube" viewBox="0 0 24 24">
+    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z" fill="#FF0033"/>
+    <path d="M9.6 15.6V8.4L15.9 12z" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-tiktok" viewBox="0 0 24 24">
+    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12v-3.18a5.77 5.77 0 1 0 4.9 5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.2a4.28 4.28 0 0 1-3.24-1.38z" fill="#25F4EE"/>
+    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12v-3.18a5.77 5.77 0 1 0 4.9 5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.2a4.28 4.28 0 0 1-3.24-1.38z" fill="#FE2C55" transform="translate(0.6 0.6)" opacity=".85"/>
+  </symbol>
+  <symbol id="ic-instagram" viewBox="0 0 24 24">
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-facebook" viewBox="0 0 24 24">
+    <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-pinterest" viewBox="0 0 24 24">
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.63 11.17-.1-.95-.2-2.4.04-3.44.22-.93 1.4-5.96 1.4-5.96s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 4-.28 1.2.6 2.17 1.78 2.17 2.14 0 3.78-2.25 3.78-5.5 0-2.88-2.07-4.89-5.02-4.89-3.42 0-5.43 2.56-5.43 5.21 0 1.03.4 2.14.9 2.74.1.12.11.22.08.34-.09.37-.29 1.2-.33 1.37-.05.22-.17.27-.4.16-1.5-.7-2.43-2.89-2.43-4.65 0-3.78 2.75-7.26 7.92-7.26 4.16 0 7.39 2.96 7.39 6.92 0 4.13-2.6 7.45-6.2 7.45-1.21 0-2.36-.63-2.75-1.38l-.75 2.85c-.27 1.04-1 2.35-1.49 3.15A12 12 0 1 0 12 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-generic" viewBox="0 0 24 24">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark"><svg class="ic"><use href="#ic-logo"/></svg></span>
+    <span class="brand-name">veloz</span>
+    <span class="badge-oss">open source</span>
+  </a>
+  <nav class="nav">
+    <a href="#porque">por que existe</a>
+    <a href="#testar">testar</a>
+    <a href="#rodar">como rodar</a>
+    <a href="#arquitetura">arquitetura</a>
+    <button id="theme-toggle" class="icon-btn" aria-label="trocar tema" title="tema">
+      <svg class="ic ic-sun"><use href="#ic-sun"/></svg>
+      <svg class="ic ic-moon"><use href="#ic-moon"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="pill">MIT License · Backend 100% Rust + yt-dlp + ffmpeg</span>
+    <h1>cansado de sites inúteis?<br><span class="grad">baixe na qualidade real.</span></h1>
+    <p class="sub">
+      O Veloz nasceu da frustração com sites de download cheios de pop-ups, anúncios enganosos e botões falsos.
+      Aqui é código aberto, direto ao ponto: cole o link, escolha a qualidade e baixe sem enrolação.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="#rodar">rodar na sua máquina</a>
+      <a class="btn ghost" href="#testar">testar detector / conectar backend</a>
+    </div>
+  </section>
+
+  <section id="porque" class="section">
+    <h2>por que criamos o veloz</h2>
+    <div class="compare">
+      <div class="card bad">
+        <h3>sites comuns da web</h3>
+        <ul>
+          <li>Pop-ups, redirecionamentos e botões falsos de "Download"</li>
+          <li>Limites artificiais de resolução (ou cobram pelo 1080p/4K)</li>
+          <li>Áudio comprimido sem escolha de bitrate</li>
+          <li>Código fechado cheio de rastreadores</li>
+        </ul>
+      </div>
+      <div class="card good">
+        <h3>veloz (open source)</h3>
+        <ul>
+          <li>Interface limpa, zero anúncios, zero trackers</li>
+          <li>Até 4K / 60fps, MP3 (320/192/128 kbps), M4A e imagem original</li>
+          <li>Progresso real (bytes, velocidade, ETA e etapa de mescla)</li>
+          <li>Álbuns e carrosséis empacotados em ZIP automaticamente</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="testar" class="section">
+    <h2>detector offline &amp; conector de instância</h2>
+    <p class="sec-sub">
+      O GitHub Pages hospeda esta página estática. Você pode testar o detector de links direto no navegador ou conectar a um servidor Veloz rodando localmente (<code>http://127.0.0.1:8181</code>).
+    </p>
+
+    <div class="card demo-card">
+      <div class="backend-bar">
+        <label for="api-base">servidor veloz:</label>
+        <input id="api-base" type="url" value="http://127.0.0.1:8181" spellcheck="false">
+        <button id="check-btn" class="btn small ghost" type="button">verificar conexão</button>
+        <span id="conn-status" class="conn-pill">offline (modo estático)</span>
+      </div>
+
+      <div class="search-box">
+        <svg class="ic"><use href="#ic-link"/></svg>
+        <input id="demo-url" type="url" placeholder="cole um link do YouTube, TikTok, Instagram, X, Pinterest..." spellcheck="false">
+        <button id="demo-btn" class="btn primary small" type="button">detectar</button>
+      </div>
+
+      <div id="demo-result" class="demo-result" hidden>
+        <span class="chip-icon" id="demo-icon"><svg class="ic"><use href="#ic-generic"/></svg></span>
+        <div>
+          <strong id="demo-plat">—</strong>
+          <span id="demo-type">—</span>
+        </div>
+        <span class="demo-badge" id="demo-sup">—</span>
+      </div>
+
+      <div id="api-extract-out" class="api-out" hidden></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>plataformas suportadas</h2>
+    <p class="sec-sub">Detecção dedicada para as principais redes + compatibilidade com mais de 1.800 sites via <code>yt-dlp</code>.</p>
+    <div class="platforms">
+      <div class="plat"><svg class="ic"><use href="#ic-youtube"/></svg><span>YouTube &amp; Shorts</span></div>
+      <div class="plat"><svg class="ic"><use href="#ic-tiktok"/></svg><span>TikTok &amp; Fotos</span></div>
+      <div class="plat"><svg class="ic"><use href="#ic-instagram"/></svg><span>Instagram Reels &amp; Posts</span></div>
+      <div class="plat"><svg class="ic"><use href="#ic-x"/></svg><span>X (Twitter)</span></div>
+      <div class="plat"><svg class="ic"><use href="#ic-facebook"/></svg><span>Facebook &amp; Watch</span></div>
+      <div class="plat"><svg class="ic"><use href="#ic-pinterest"/></svg><span>Pinterest &amp; Boards</span></div>
+    </div>
+  </section>
+
+  <section id="rodar" class="section">
+    <h2>como rodar em 1 minuto</h2>
+    <div class="steps">
+      <div class="card step">
+        <span class="step-num">1</span>
+        <h3>instale as dependências</h3>
+        <p>Tenha <strong>Rust</strong>, <code>yt-dlp</code> e <code>ffmpeg</code> no PATH do sistema.</p>
+        <div class="code-wrap">
+          <code>winget install yt-dlp Gyan.FFmpeg</code>
+          <button class="copy-btn" data-copy="winget install yt-dlp Gyan.FFmpeg" title="copiar"><svg class="ic"><use href="#ic-copy"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card step">
+        <span class="step-num">2</span>
+        <h3>clone e execute com cargo</h3>
+        <p>Compila o binário único e serve a API + interface web na porta <code>8181</code>.</p>
+        <div class="code-wrap">
+          <code>cargo run --release</code>
+          <button class="copy-btn" data-copy="cargo run --release" title="copiar"><svg class="ic"><use href="#ic-copy"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card step">
+        <span class="step-num">3</span>
+        <h3>ou suba via docker</h3>
+        <p>Imagem pronta com Rust, Python, <code>yt-dlp</code> e <code>ffmpeg</code> incluídos.</p>
+        <div class="code-wrap">
+          <code>docker build -t veloz . &amp;&amp; docker run -p 8181:8181 veloz</code>
+          <button class="copy-btn" data-copy="docker build -t veloz . && docker run -p 8181:8181 veloz" title="copiar"><svg class="ic"><use href="#ic-copy"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arquitetura" class="section">
+    <h2>arquitetura enxuta</h2>
+    <div class="arch-grid">
+      <div class="card arch-item">
+        <h3>axum 0.8 + tokio</h3>
+        <p>Servidor HTTP assíncrono, streaming de arquivos sem carregar na RAM e shutdown gracioso.</p>
+      </div>
+      <div class="card arch-item">
+        <h3>processos isolados</h3>
+        <p>Cada extração e download roda em subprocesso próprio com timeout e cancelamento imediato (<code>kill_on_drop</code>).</p>
+      </div>
+      <div class="card arch-item">
+        <h3>cache + rate limit</h3>
+        <p>Cache TTL em memória (<code>moka</code>) de 5 minutos e token bucket por IP e classe de rota.</p>
+      </div>
+      <div class="card arch-item">
+        <h3>frontend sem build step</h3>
+        <p>HTML, CSS e JavaScript puros em <code>static/</code>, servidos direto pelo binário Rust.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p><strong>veloz</strong> — projeto open-source sob licença MIT. Baixe apenas conteúdo que você tem direito de baixar.</p>
+</footer>
+
+<script src="./app.js" defer></script>
+</body>
+</html>

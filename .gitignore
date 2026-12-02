@@ -1,0 +1,9 @@
+/target
+/downloads/*
+!/downloads/.gitkeep
+.env
+*.log
+*.exe
+*.pdb
+.DS_Store
+Thumbs.db
